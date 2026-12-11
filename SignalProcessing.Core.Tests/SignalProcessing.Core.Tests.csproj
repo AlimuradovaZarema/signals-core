@@ -37,6 +37,7 @@
     <Compile Include="AssertSignal.cs" />
     <Compile Include="AllCoreTests.cs" />
     <Compile Include="GeneratorAndObserverRequirementTests.cs" />
+    <Compile Include="AcceptanceBoundaryTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
