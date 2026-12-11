@@ -28,7 +28,7 @@ namespace SignalProcessing.Core
             // и новой частотой. Положение точки в исходном массиве считается
             // отдельно через отношение oldFrequency / newFrequency.
             double durationInNewSamples = (double)(n - 1) * newFrequency / oldFrequency;
-            int newLength = (int)Math.Floor(durationInNewSamples + 1e-9) + 1;
+            int newLength = (int)Math.Floor(durationInNewSamples + 1e-6) + 1;
             float[] dst = new float[newLength];
 
             double sourceStep = (double)oldFrequency / newFrequency;
