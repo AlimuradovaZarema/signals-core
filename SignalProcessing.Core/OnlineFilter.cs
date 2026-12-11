@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace SignalProcessing.Core
 {
@@ -15,8 +15,6 @@ namespace SignalProcessing.Core
         /// <summary>
         /// Создаёт онлайн-фильтр с заданным размером окна.
         /// </summary>
-        /// <param name="windowSize">Размер окна (положительное число отсчётов).</param>
-        /// <exception cref="ArgumentOutOfRangeException">Выбрасывается, если <paramref name="windowSize"/> меньше или равно 0.</exception>
         public OnlineFilter(int windowSize)
         {
             if (windowSize <= 0)
@@ -29,10 +27,8 @@ namespace SignalProcessing.Core
 
         /// <summary>
         /// Фильтрует блок отсчётов с сохранением состояния между вызовами.
+        /// Начало сигнала дополняется первым отсчётом до полного размера окна.
         /// </summary>
-        /// <param name="data">Массив отсчётов.</param>
-        /// <returns>Новый массив отфильтрованных значений.</returns>
-        /// <exception cref="ArgumentNullException">Выбрасывается, если <paramref name="data"/> равен null.</exception>
         public float[] Filter(float[] data)
         {
             if (data == null)
@@ -44,20 +40,24 @@ namespace SignalProcessing.Core
 
             for (int i = 0; i < data.Length; i++)
             {
-                float x = data[i];
+                float sample = data[i];
+
                 if (!_hasFirstSample)
                 {
+                    // Заполняем всё окно первым значением. Это обеспечивает
+                    // корректный первый результат и такое же поведение
+                    // независимо от размера входных блоков.
+                    for (int k = 0; k < _windowSize; k++)
+                        _window.Add(sample);
+
+                    _sum = (double)_windowSize * sample;
                     _hasFirstSample = true;
-                    for (int k = 0; k < _windowSize - 1; k++)
-                    {
-                        _window.Add(x);
-                    }
-                    _sum = (double)(_windowSize - 1) * x;
                 }
 
-                float outgoing = _window.IsFull ? _window[0] : data[0];
-                _sum = _sum + x - outgoing;
-                _window.Add(x);
+                float oldest = _window[0];
+                _sum += sample - oldest;
+                _window.Add(sample);
+
                 output[i] = (float)(_sum / _windowSize);
             }
 
