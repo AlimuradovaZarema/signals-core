@@ -286,7 +286,7 @@ namespace SignalProcessing.Core.Tests
         }
 
         [Theory]
-        [InlineData(new string[0])]
+        [InlineData(new string[] { })]
         [InlineData(new[] { "100", "abc" })]
         [InlineData(new[] { "0", "1.0" })]
         public void Read_InvalidFileContent_ThrowsInvalidDataException(string[] lines)
