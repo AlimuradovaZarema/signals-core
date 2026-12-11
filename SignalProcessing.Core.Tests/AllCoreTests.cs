@@ -285,10 +285,18 @@ namespace SignalProcessing.Core.Tests
             Assert.Empty(signal.Data);
         }
 
+        public static IEnumerable<object[]> InvalidFileContents
+        {
+            get
+            {
+                yield return new object[] { Array.Empty<string>() };
+                yield return new object[] { new[] { "100", "abc" } };
+                yield return new object[] { new[] { "0", "1.0" } };
+            }
+        }
+
         [Theory]
-        [InlineData(new string[0])]
-        [InlineData(new string[] { "100", "abc" })]
-        [InlineData(new string[] { "0", "1.0" })]
+        [MemberData(nameof(InvalidFileContents))]
         public void Read_InvalidFileContent_ThrowsInvalidDataException(string[] lines)
         {
             File.WriteAllLines(_filePath, lines);
